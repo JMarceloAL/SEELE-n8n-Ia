@@ -166,7 +166,7 @@ Primeira vez? Siga a [**aula da Fase 0**](docs/fases/fase-0-ambiente.md), que ex
 - [x] Fase 0.5: n8n como serviço compartilhado (rede `nervos-net`)
 - [x] Fase 1: primeiros passos no n8n
 - [x] Fase 2: conectar o WhatsApp
-- [ ] Fase 3: guardar chats e mensagens no banco
+- [x] Fase 3: guardar chats e mensagens no banco
 - [ ] Fase 4: responder com IA
 - [ ] Fase 5: fechar o ciclo (enviar a resposta pelo WhatsApp)
 - [ ] Fase 6: robustez (duplicadas, erros, atendimento humano)

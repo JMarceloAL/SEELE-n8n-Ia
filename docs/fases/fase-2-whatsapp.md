@@ -256,4 +256,4 @@ Anote em [`docs/aprendizados.md`](../aprendizados.md) as respostas do desafio, p
 
 **Exporte o workflow** (menu `...` → **Download**) e salve em `workflows/01-receber-mensagens.json`. Tire um print do workflow e do JSON recebido para `docs/imagens/`.
 
-➡️ **Próxima fase:** Guardar no banco (em breve)
+➡️ **Próxima fase:** [Fase 3: Guardar as conversas no banco](fase-3-banco-de-dados.md)

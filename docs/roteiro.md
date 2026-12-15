@@ -29,7 +29,7 @@ Cada fase entrega um pedaço funcionando e ensina algo novo. Elas são escritas 
 | **0.5. n8n compartilhado** | n8n numa stack própria, servindo vários projetos | Separar responsabilidades, redes externas, DNS por `container_name`, migração | [fase-0b-n8n-compartilhado.md](fases/fase-0b-n8n-compartilhado.md) |
 | **1. Primeiros passos no n8n** | Workflow "Olá mundo" com webhook | Trigger, node, **itens**, expressões `{{ }}`, execuções, teste x produção | [fase-1-primeiros-passos.md](fases/fase-1-primeiros-passos.md) |
 | **2. Conectar o WhatsApp** | Mensagem real chegando no n8n | Webhooks entre serviços, ler um payload JSON, rede interna do Docker | [fase-2-whatsapp.md](fases/fase-2-whatsapp.md) |
-| **3. Guardar no banco** | Chats e mensagens salvos no Postgres | Credenciais, SQL com parâmetros, UPSERT, idempotência | _em breve_ |
+| **3. Guardar no banco** | Chats e mensagens salvos no Postgres | Credenciais, SQL com parâmetros, UPSERT, idempotência | [fase-3-banco-de-dados.md](fases/fase-3-banco-de-dados.md) |
 | **4. Responder com IA** | IA gerando respostas com memória | Nodes de IA (Agent, Chat Model, Memory), prompt de sistema, custo por token | _em breve_ |
 | **5. Fechar o ciclo** | Resposta chegando no WhatsApp do cliente | Consumir APIs REST com o node HTTP Request, autenticação por header | _em breve_ |
 | **6. Robustez** | Bot que não quebra fácil e permite atendimento humano | Tratamento de erros, filtros, sub-workflows, tools para agentes | _em breve_ |

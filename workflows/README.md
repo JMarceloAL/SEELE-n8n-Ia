@@ -4,7 +4,7 @@ Os workflows do n8n exportados em JSON ficam aqui, um arquivo por workflow.
 
 | Arquivo | Descrição | Fase |
 |---|---|---|
-| [01-receber-mensagens.json](01-receber-mensagens.json) | Recebe as mensagens da Evolution, extrai os dados importantes e descarta grupos e mensagens do próprio número | 2 |
+| [01-receber-mensagens.json](01-receber-mensagens.json) | Recebe as mensagens da Evolution, extrai os dados importantes, descarta grupos e mensagens do próprio número e grava o chat e a mensagem no PostgreSQL | 2 e 3 |
 
 ## Exportar
 
