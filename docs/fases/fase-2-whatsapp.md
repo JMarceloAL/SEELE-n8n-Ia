@@ -85,7 +85,7 @@ A Evolution consegue avisar dezenas de tipos de evento: conexão caiu, mensagem 
 |---|---|---|
 | **HTTP Method** | `POST` | A Evolution **envia** dados, e envio de dados é `POST` |
 | **Path** | `whatsapp` | Vira o final da URL: `/webhook/whatsapp` |
-| **Authentication** | `None` | Por enquanto. Na Fase 6 vamos proteger esse endereço |
+| **Authentication** | `None` | Por enquanto. Na Fase 7 vamos proteger esse endereço |
 | **Respond** | `Immediately` | Responde "recebi" à Evolution na hora, sem esperar o workflow terminar |
 
 4. No topo do node, veja as abas **Test URL** e **Production URL**. Repare nos caminhos `/webhook-test/` e `/webhook/`.
@@ -155,7 +155,7 @@ Repare que tudo está dentro de **`body`**: o node Webhook entrega a requisiçã
 > 🧠 **Os sufixos do `remoteJid`:**
 > - `@s.whatsapp.net`: conversa individual. **É o que queremos**;
 > - `@g.us`: mensagem de **grupo**. Vamos ignorar;
-> - `@lid`: um identificador novo que o WhatsApp usa em alguns casos, no lugar do número. Nesse caso, o número real costuma vir em outro campo (`remoteJidAlt` ou `senderPn`). Vamos tratar isso na Fase 6.
+> - `@lid`: um identificador novo que o WhatsApp usa em alguns casos, no lugar do número. Nesse caso, o número real costuma vir em outro campo (`remoteJidAlt` ou `senderPn`). Vamos tratar isso na Fase 7.
 
 ### Passo 7: Fixar os dados (Pin)
 

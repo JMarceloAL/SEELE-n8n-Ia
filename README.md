@@ -1,17 +1,21 @@
 # ⚡ ZapFlow
 
-**Atendimento automático no WhatsApp com n8n + IA**
+**Assistente de filmes no WhatsApp com n8n + IA, conectado a um servidor Jellyfin**
 
 > 🚧 **Em construção**: projeto de estudo para aprender **n8n** na prática, integrando WhatsApp, banco de dados e Inteligência Artificial.
 >
 > 📚 O projeto é construído em **aulas**: cada fase explica os conceitos, o passo a passo com o porquê, como conferir e um desafio. Veja o [roteiro de aprendizado](docs/roteiro.md).
 
-Um atendente virtual que:
+Um assistente virtual que:
 
-1. **Recebe** mensagens de clientes pelo WhatsApp;
-2. **Guarda** cada conversa no PostgreSQL (número do cliente e todas as mensagens);
+1. **Recebe** mensagens pelo WhatsApp;
+2. **Guarda** cada conversa no PostgreSQL (número da pessoa e todas as mensagens);
 3. **Responde** automaticamente usando IA, lembrando o que já foi conversado;
-4. **Para a IA** quando um humano assume o atendimento.
+4. **Consulta o Jellyfin** para dizer quais filmes existem no servidor e sugerir o que assistir;
+5. **Registra pedidos** de filmes que ainda não estão no catálogo, formando uma lista dos mais pedidos;
+6. **Para a IA** quando um humano assume a conversa.
+
+O que já funciona e o que ainda está planejado aparece em [Progresso](#-progresso).
 
 Toda a lógica é feita em **workflows visuais do n8n**, sem backend próprio.
 
@@ -23,19 +27,22 @@ Toda a lógica é feita em **workflows visuais do n8n**, sem backend próprio.
 |---|---|
 | [n8n](https://n8n.io) | Orquestra todo o fluxo (webhooks, regras, IA, banco). Roda como **serviço compartilhado** do servidor, numa stack própria |
 | [Evolution API](https://doc.evolution-api.com) | Conecta um número de WhatsApp (via QR code) e envia/recebe mensagens por HTTP |
-| PostgreSQL 16 | Armazena chats e mensagens |
-| Claude (Anthropic) | Modelo de IA que gera as respostas (dá para trocar por OpenAI ou Gemini no n8n) |
+| PostgreSQL 16 | Armazena chats, mensagens e pedidos de filmes |
+| [Jellyfin](https://jellyfin.org) | Servidor de filmes. A IA consulta o catálogo pela API dele |
+| Google Gemini | Modelo de IA que gera as respostas (dá para trocar por Claude ou OpenAI no n8n) |
 | Docker Compose | Sobe tudo com um comando |
 
 ## 🗺️ Arquitetura
 
 ```mermaid
 flowchart LR
-    C([📱 Cliente]) <-->|WhatsApp| E[Evolution API]
+    C([📱 Usuário]) <-->|WhatsApp| E[Evolution API]
     E -->|webhook<br/>messages.upsert| N[n8n]
     N -->|salva chat e mensagens| DB[(PostgreSQL)]
     N -->|histórico + pergunta| IA[IA / LLM]
     IA -->|resposta| N
+    N -->|busca filmes| J[Jellyfin]
+    N -->|registra pedidos| DB
     N -->|POST /message/sendText| E
 ```
 
@@ -167,10 +174,11 @@ Primeira vez? Siga a [**aula da Fase 0**](docs/fases/fase-0-ambiente.md), que ex
 - [x] Fase 1: primeiros passos no n8n
 - [x] Fase 2: conectar o WhatsApp
 - [x] Fase 3: guardar chats e mensagens no banco
-- [ ] Fase 4: responder com IA
+- [x] Fase 4: responder com IA
 - [ ] Fase 5: fechar o ciclo (enviar a resposta pelo WhatsApp)
-- [ ] Fase 6: robustez (duplicadas, erros, atendimento humano)
-- [ ] Fase 7: documentação final e demonstração
+- [ ] Fase 6: assistente do Jellyfin (catálogo, sugestões e pedidos de filmes)
+- [ ] Fase 7: robustez (duplicadas, erros, atendimento humano)
+- [ ] Fase 8: documentação final e demonstração
 
 ## ⚠️ Aviso
 

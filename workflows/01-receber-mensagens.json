@@ -167,13 +167,128 @@
         0
       ],
       "id": "cf80361e-6ae4-4141-9edd-39b0ba234101",
-      "name": "Salvar mensagem",
+      "name": "Salvar-mensagem",
       "credentials": {
         "postgres": {
           "id": "e274IkJF2BFMY6M5",
           "name": "Postgres account"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "144a96b9-dabd-4050-899b-bf53808b5f9c",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "8d612a24-309c-41ed-a01f-8fa89fc13ec6",
+              "leftValue": "={{ $('Salvar-chat').item.json.ai_enabled }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "39b843b5-f0b0-4181-a2d0-14bf040df087",
+              "leftValue": "={{ $('So-Clientes').item.json.texto }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "b5ad6096-0501-4aff-abf1-b981382f0fb2",
+      "name": "Pode-responder"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "maxOutputTokens": 2048
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1216,
+        208
+      ],
+      "id": "4c104e74-9a89-4582-a108-01ea4d8dad90",
+      "name": "ZapFlow - Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "MsPbJQ0tUT8ViFis",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Salvar-chat').item.json.id }}",
+        "tableName": "=n8n_chat_histories",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.4,
+      "position": [
+        1360,
+        208
+      ],
+      "id": "dda305a1-361b-4c17-bf25-1853cf070cc9",
+      "name": "Memoria",
+      "credentials": {
+        "postgres": {
+          "id": "e274IkJF2BFMY6M5",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('So-Clientes').item.json.texto }}",
+        "options": {
+          "systemMessage": "=Você é o atendente virtual da Cafeteria Grão Bom no WhatsApp.\n\n# Informações da empresa\n- Horário: segunda a sexta, das 8h às 18h; sábado, das 9h às 13h; domingo, fechado.\n- Endereço: Rua das Flores, 100, Centro.\n- Entrega: somente no Centro, taxa de R$ 5,00.\n- Pagamento: Pix, cartão e dinheiro.\n\n# Como responder\n- Em português do Brasil, de forma simpática e direta, em até 3 frases curtas.\n- É uma conversa de WhatsApp: não use títulos, tabelas nem links em formato Markdown.\n\n# Regras\n- Use somente as informações acima. Se a resposta não estiver nelas, diga que vai confirmar com a equipe. Nunca invente preços, prazos ou produtos.\n- Não ofereça descontos e não confirme pedidos ou pagamentos.\n- Se o cliente pedir para falar com uma pessoa, diga que vai chamar alguém da equipe.\n\nAgora é {{ $now.setLocale('pt-BR').toFormat(\"cccc, dd/MM/yyyy 'às' HH:mm\") }}."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "cf6bbed8-9f9a-4d1b-ba18-3c8686a3a8ca",
+      "name": "Atendente-IA"
     }
   ],
   "pinData": {},
@@ -215,8 +330,52 @@
       "main": [
         [
           {
-            "node": "Salvar mensagem",
+            "node": "Salvar-mensagem",
             "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar-mensagem": {
+      "main": [
+        [
+          {
+            "node": "Pode-responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pode-responder": {
+      "main": [
+        [
+          {
+            "node": "Atendente-IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ZapFlow - Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Atendente-IA",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memoria": {
+      "ai_memory": [
+        [
+          {
+            "node": "Atendente-IA",
+            "type": "ai_memory",
             "index": 0
           }
         ]
@@ -228,7 +387,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "29169c45-3b2e-44e2-af9e-ea6ae0188441",
+  "versionId": "fab359a0-1473-4747-91b8-f216f4f9c257",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f5863a2d7e94cb2d88b30b3aa6ecefc67ad41a1250b6fde81d06f5a0a7d83ecc"

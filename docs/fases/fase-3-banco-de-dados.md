@@ -279,4 +279,4 @@ git commit -m "feat: salva chats e mensagens no PostgreSQL"
 git push
 ```
 
-➡️ **Próxima fase:** Responder com IA (em breve)
+➡️ **Próxima fase:** [Fase 4: Responder com IA](fase-4-responder-com-ia.md)
