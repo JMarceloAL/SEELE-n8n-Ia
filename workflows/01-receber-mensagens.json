@@ -36,7 +36,7 @@
             {
               "id": "99b98c74-ff12-47a5-a26c-bd132ed7fcc5",
               "name": "texto",
-              "value": "={{ $json.body.data.message.conversation }}",
+              "value": "={{ $json.body.data.message?.conversation ?? $json.body.data.message?.extendedTextMessage?.text ?? $json.body.data.message?.imageMessage?.caption ?? '' }}",
               "type": "string"
             },
             {
@@ -56,6 +56,12 @@
               "name": "eh_grupo",
               "value": "={{ $json.body.data.key.remoteJid.endsWith('@g.us') }}",
               "type": "boolean"
+            },
+            {
+              "id": "a0826b93-ce73-4c59-8dee-a620199906b2",
+              "name": "tipo",
+              "value": "={{ ({ conversation: 'text', extendedTextMessage: 'text', imageMessage: 'image', audioMessage: 'audio', videoMessage: 'video', documentMessage: 'document', stickerMessage: 'sticker' })[$json.body.data.messageType] ?? 'other' }}",
+              "type": "string"
             }
           ]
         },
@@ -99,6 +105,15 @@
                 "operation": "false",
                 "singleValue": true
               }
+            },
+            {
+              "id": "2ab771c2-ee45-4d82-be5f-d3a9600d75c1",
+              "leftValue": "={{ $json.telefone }}",
+              "rightValue": "^\\d{10,15}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
             }
           ],
           "combinator": "and"
@@ -113,6 +128,52 @@
       ],
       "id": "82f021d3-41b1-4ba5-90b5-29b5036f6b5f",
       "name": "So-Clientes"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO chats (phone, contact_name)\nVALUES ($1, $2)\nON CONFLICT (phone) DO UPDATE\n   SET contact_name = COALESCE(EXCLUDED.contact_name, chats.contact_name),\n       updated_at   = NOW()\nRETURNING id, phone, ai_enabled, status;",
+        "options": {
+          "queryReplacement": "={{ [ $json.telefone, $json.nome ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        672,
+        0
+      ],
+      "id": "10dad711-30f3-4497-a4e2-35b538eddcfb",
+      "name": "Salvar-chat",
+      "credentials": {
+        "postgres": {
+          "id": "e274IkJF2BFMY6M5",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO messages (chat_id, direction, sender, message_type, content, wa_message_id)\nVALUES ($1, 'inbound', 'customer', $2, $3, $4)\nON CONFLICT (wa_message_id) DO NOTHING\nRETURNING id, chat_id, message_type, content;",
+        "options": {
+          "queryReplacement": "={{ [ $json.id, $('So-Clientes').item.json.tipo, $('So-Clientes').item.json.texto, $('So-Clientes').item.json.id_mensagem ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        896,
+        0
+      ],
+      "id": "cf80361e-6ae4-4141-9edd-39b0ba234101",
+      "name": "Salvar mensagem",
+      "credentials": {
+        "postgres": {
+          "id": "e274IkJF2BFMY6M5",
+          "name": "Postgres account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -138,6 +199,28 @@
           }
         ]
       ]
+    },
+    "So-Clientes": {
+      "main": [
+        [
+          {
+            "node": "Salvar-chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar-chat": {
+      "main": [
+        [
+          {
+            "node": "Salvar mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -145,8 +228,9 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "ba127893-7040-4981-aa49-c85dbafc42d7",
+  "versionId": "29169c45-3b2e-44e2-af9e-ea6ae0188441",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "instanceId": "f5863a2d7e94cb2d88b30b3aa6ecefc67ad41a1250b6fde81d06f5a0a7d83ecc"
   },
   "nodeGroups": [],
