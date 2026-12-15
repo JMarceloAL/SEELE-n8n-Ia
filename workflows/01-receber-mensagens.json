@@ -1,0 +1,155 @@
+{
+  "name": "Zapflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bf79b86f-f3be-446b-acc5-f29f5b9cdd55",
+      "name": "Webhook",
+      "webhookId": "b1abd0d9-7e1e-4d8a-97f7-90fd4fb03507"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1bfda84-b503-4a96-a808-edad185a76f0",
+              "name": "nome",
+              "value": "={{ $json.body.data.pushName }}",
+              "type": "string"
+            },
+            {
+              "id": "30a0ea79-ab03-41b2-9acd-04a1c630274e",
+              "name": "telefone",
+              "value": "={{ $json.body.data.key.remoteJid.split('@')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "99b98c74-ff12-47a5-a26c-bd132ed7fcc5",
+              "name": "texto",
+              "value": "={{ $json.body.data.message.conversation }}",
+              "type": "string"
+            },
+            {
+              "id": "82cd29d2-77fc-4977-a686-313318270252",
+              "name": "de_mim",
+              "value": "={{ $json.body.data.key.fromMe }}",
+              "type": "boolean"
+            },
+            {
+              "id": "af9bbf1f-3509-4249-9b4d-09d7ec16353a",
+              "name": "id_mensagem",
+              "value": "={{ $json.body.data.key.id }}",
+              "type": "string"
+            },
+            {
+              "id": "92ffe521-36bf-4a95-958c-4ca3925e1561",
+              "name": "eh_grupo",
+              "value": "={{ $json.body.data.key.remoteJid.endsWith('@g.us') }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e72f5885-bd40-48ca-871e-662b6d9f1fdb",
+      "name": "Extrair-dados"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c21c22b2-29e2-4eba-a4b2-8b97f241ca2e",
+              "leftValue": "={{ $json.de_mim }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2017b8b8-2c2e-45d1-b653-e32c91ad8787",
+              "leftValue": "={{ $json.eh_grupo }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "82f021d3-41b1-4ba5-90b5-29b5036f6b5f",
+      "name": "So-Clientes"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extrair-dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrair-dados": {
+      "main": [
+        [
+          {
+            "node": "So-Clientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ba127893-7040-4981-aa49-c85dbafc42d7",
+  "meta": {
+    "instanceId": "f5863a2d7e94cb2d88b30b3aa6ecefc67ad41a1250b6fde81d06f5a0a7d83ecc"
+  },
+  "nodeGroups": [],
+  "id": "iibCPTKNZxfgoV2l",
+  "tags": []
+}

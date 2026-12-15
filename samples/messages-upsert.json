@@ -1,0 +1,22 @@
+{
+  "event": "messages.upsert",
+  "instance": "atendimento",
+  "data": {
+    "key": {
+      "remoteJid": "5511999998888@s.whatsapp.net",
+      "fromMe": false,
+      "id": "3EB0C767D26A1D8B5F2A"
+    },
+    "pushName": "Maria Cliente",
+    "message": {
+      "conversation": "Oi! Qual o horário de funcionamento de vocês?"
+    },
+    "messageType": "conversation",
+    "messageTimestamp": 1765650000
+  },
+  "destination": "http://n8n:5678/webhook/whatsapp",
+  "date_time": "2026-12-13T17:40:00.000Z",
+  "sender": "5511900001111@s.whatsapp.net",
+  "server_url": "http://localhost:8080",
+  "apikey": "SUA-CHAVE"
+}

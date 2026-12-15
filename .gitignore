@@ -1,0 +1,15 @@
+# Segredos
+.env
+*.env.local
+
+# Dados locais (caso troque volumes nomeados por pastas)
+data/
+postgres_data/
+n8n_data/
+evolution_instances/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
