@@ -45,7 +45,7 @@ Cada fase entrega um pedaço funcionando e ensina algo novo. Elas são escritas 
 | **2. Conectar o WhatsApp** | Mensagem real chegando no n8n | Webhooks entre serviços, ler um payload JSON, rede interna do Docker | [fase-2-whatsapp.md](fases/fase-2-whatsapp.md) |
 | **3. Guardar no banco** | Chats e mensagens salvos no Postgres | Credenciais, SQL com parâmetros, UPSERT, idempotência | [fase-3-banco-de-dados.md](fases/fase-3-banco-de-dados.md) |
 | **4. Responder com IA** | IA gerando respostas com memória | Nodes de IA (Agent, Chat Model, Memory), prompt de sistema, custo por token | [fase-4-responder-com-ia.md](fases/fase-4-responder-com-ia.md) |
-| **5. Fechar o ciclo** | Resposta chegando no WhatsApp, só para números autorizados | Consumir APIs REST com o node HTTP Request, autenticação por header, lista de permissões | _em breve_ |
+| **5. Fechar o ciclo** | Resposta chegando no WhatsApp, só para números autorizados | Consumir APIs REST com o node HTTP Request, autenticação por header, lista de permissões, migração de banco | [fase-5-fechar-o-ciclo.md](fases/fase-5-fechar-o-ciclo.md) |
 | **6. Assistente do Jellyfin** | IA que consulta o catálogo, sugere filmes e registra pedidos | Ferramentas (tools) para agentes, API do Jellyfin, nova tabela no banco, menor privilégio | _em breve_ |
 | **7. Robustez** | Bot que não quebra fácil e permite atendimento humano | Tratamento de erros, sub-workflows, autenticação do webhook | _em breve_ |
 | **8. Portfólio** | README final, prints e demonstração | Documentar e apresentar um projeto técnico | _em breve_ |

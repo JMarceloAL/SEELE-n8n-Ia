@@ -61,14 +61,14 @@ sequenceDiagram
     n8n->>n8n: Filtra (ignora grupos e mensagens enviadas por nós)
     n8n->>DB: UPSERT chat (telefone)
     n8n->>DB: INSERT mensagem (inbound)
-    alt chat com IA ativa
+    alt número autorizado e IA ativa
         n8n->>DB: Busca últimas mensagens
         n8n->>IA: Prompt + histórico
         IA-->>n8n: Resposta
         n8n->>Evolution: Envia resposta
         Evolution-->>Cliente: "Funcionamos das 8h às 18h!"
         n8n->>DB: INSERT mensagem (outbound)
-    else humano assumiu
+    else número não autorizado ou humano assumiu
         n8n-->>n8n: Só registra, não responde
     end
 ```
@@ -98,6 +98,11 @@ erDiagram
         jsonb raw_payload
         timestamptz created_at
     }
+    ALLOWED_NUMBERS {
+        varchar phone PK "a IA só responde a estes"
+        text name
+        timestamptz created_at
+    }
 ```
 
 O esquema completo está em [`database/init/01-schema.sql`](database/init/01-schema.sql) e as consultas usadas nos workflows em [`database/queries/consultas-uteis.sql`](database/queries/consultas-uteis.sql).
@@ -111,7 +116,8 @@ zapflow-n8n-ia/
 ├── database/
 │   ├── init/                   # rodam sozinhos na 1ª vez que o Postgres sobe
 │   │   ├── 00-databases.sql    # cria o banco interno da Evolution
-│   │   └── 01-schema.sql       # tabelas chats e messages, trigger e view
+│   │   ├── 01-schema.sql       # tabelas chats e messages, trigger e view
+│   │   └── 02-numeros-autorizados.sql  # quem a IA pode responder
 │   └── queries/
 │       └── consultas-uteis.sql # SQL usado nos nodes Postgres do n8n
 ├── workflows/                  # workflows do n8n exportados em JSON
@@ -175,7 +181,7 @@ Primeira vez? Siga a [**aula da Fase 0**](docs/fases/fase-0-ambiente.md), que ex
 - [x] Fase 2: conectar o WhatsApp
 - [x] Fase 3: guardar chats e mensagens no banco
 - [x] Fase 4: responder com IA
-- [ ] Fase 5: fechar o ciclo (enviar a resposta pelo WhatsApp)
+- [x] Fase 5: fechar o ciclo (enviar a resposta pelo WhatsApp, só para números autorizados)
 - [ ] Fase 6: assistente do Jellyfin (catálogo, sugestões e pedidos de filmes)
 - [ ] Fase 7: robustez (duplicadas, erros, atendimento humano)
 - [ ] Fase 8: documentação final e demonstração

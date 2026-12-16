@@ -132,7 +132,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "INSERT INTO chats (phone, contact_name)\nVALUES ($1, $2)\nON CONFLICT (phone) DO UPDATE\n   SET contact_name = COALESCE(EXCLUDED.contact_name, chats.contact_name),\n       updated_at   = NOW()\nRETURNING id, phone, ai_enabled, status;",
+        "query": "INSERT INTO chats (phone, contact_name)\nVALUES ($1, $2)\nON CONFLICT (phone) DO UPDATE\n   SET contact_name = COALESCE(EXCLUDED.contact_name, chats.contact_name),\n       updated_at   = NOW()\nRETURNING id, phone, ai_enabled, status,\n          EXISTS (SELECT 1 FROM allowed_numbers a WHERE a.phone = chats.phone) AS is_allowed;",
         "options": {
           "queryReplacement": "={{ [ $json.telefone, $json.nome ] }}"
         }
@@ -214,6 +214,16 @@
                 "operation": "notEmpty",
                 "singleValue": true
               }
+            },
+            {
+              "id": "4b6b3b8d-0328-4c5c-b95b-7e3a531b09a1",
+              "leftValue": "={{ $('Salvar-chat').item.json.is_allowed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             }
           ],
           "combinator": "and"
@@ -261,7 +271,7 @@
       "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
       "typeVersion": 1.4,
       "position": [
-        1360,
+        1424,
         208
       ],
       "id": "dda305a1-361b-4c17-bf25-1853cf070cc9",
@@ -289,6 +299,65 @@
       ],
       "id": "cf6bbed8-9f9a-4d1b-ba18-3c8686a3a8ca",
       "name": "Atendente-IA"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://zapflow-evolution:8080/message/sendText/Zapflow",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('So-Clientes').item.json.telefone }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1696,
+        0
+      ],
+      "id": "645b434c-c53a-4022-a6c2-1e7df748468b",
+      "name": "Enviar-resposta",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "HB5c1xOskfkYuMvZ",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO messages (chat_id, direction, sender, message_type, content, wa_message_id)\nVALUES ($1, 'outbound', 'ai', 'text', $2, $3)\nON CONFLICT (wa_message_id) DO NOTHING\nRETURNING id, chat_id, direction, sender, content;",
+        "options": {
+          "queryReplacement": "={{ [ $('Salvar-chat').item.json.id, $('Atendente-IA').item.json.output, $json.key.id ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        1920,
+        0
+      ],
+      "id": "51b652a4-f4f0-4726-b054-7c5c2fb20b17",
+      "name": "Salvar-resposta",
+      "credentials": {
+        "postgres": {
+          "id": "e274IkJF2BFMY6M5",
+          "name": "Postgres account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -380,6 +449,28 @@
           }
         ]
       ]
+    },
+    "Atendente-IA": {
+      "main": [
+        [
+          {
+            "node": "Enviar-resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar-resposta": {
+      "main": [
+        [
+          {
+            "node": "Salvar-resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -387,7 +478,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "fab359a0-1473-4747-91b8-f216f4f9c257",
+  "versionId": "26806a8f-8ac5-46c4-8d62-e5c3ffbe4030",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f5863a2d7e94cb2d88b30b3aa6ecefc67ad41a1250b6fde81d06f5a0a7d83ecc"

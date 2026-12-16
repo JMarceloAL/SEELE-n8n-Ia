@@ -217,4 +217,4 @@ Salve com **Ctrl+S** e **não clique em Publish**. Se publicar agora, cada mensa
 
 Anote em [`docs/aprendizados.md`](../aprendizados.md) uma resposta ruim que a IA deu e o que você mudou no prompt para corrigir. Esse ajuste é parte importante do trabalho com IA.
 
-➡️ **Próxima fase:** Fechar o ciclo, enviando a resposta pelo WhatsApp (em breve)
+➡️ **Próxima fase:** [Fase 5: Fechar o ciclo](fase-5-fechar-o-ciclo.md), enviando a resposta pelo WhatsApp

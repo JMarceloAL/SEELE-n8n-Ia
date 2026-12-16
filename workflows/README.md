@@ -4,7 +4,7 @@ Os workflows do n8n exportados em JSON ficam aqui, um arquivo por workflow.
 
 | Arquivo | Descrição | Fase |
 |---|---|---|
-| [01-receber-mensagens.json](01-receber-mensagens.json) | Recebe as mensagens da Evolution, extrai os dados importantes, descarta grupos e mensagens do próprio número, grava o chat e a mensagem no PostgreSQL, e gera a resposta com o Gemini, com memória por conversa. O envio pelo WhatsApp entra na Fase 5 | 2 a 4 |
+| [01-receber-mensagens.json](01-receber-mensagens.json) | Recebe as mensagens da Evolution, extrai os dados importantes, descarta grupos e mensagens do próprio número, grava o chat e a mensagem no PostgreSQL, gera a resposta com o Gemini (com memória por conversa), envia pelo WhatsApp só para números autorizados e grava a resposta | 2 a 5 |
 
 ## Exportar
 
