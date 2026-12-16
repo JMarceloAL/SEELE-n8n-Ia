@@ -1,14 +1,8 @@
-# Segredos
+# Segredos e ajustes locais
 .env
-*.env.local
+docker-compose.override.yml
 
-# Dados locais (caso troque volumes nomeados por pastas)
-data/
-postgres_data/
-n8n_data/
-evolution_instances/
-
-# Sistema / editores
+# Sistema e editores
 .DS_Store
 Thumbs.db
 .vscode/
