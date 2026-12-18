@@ -1,8 +1,8 @@
-# ⚡ ZapFlow
+# 👁️ SEELE
 
 **Atendimento automático no WhatsApp com IA, para instalar na sua empresa.**
 
-O ZapFlow recebe as mensagens dos seus clientes, responde com base nas informações da sua empresa e guarda todas as conversas num banco que é seu. É feito com [n8n](https://n8n.io): você adapta tudo visualmente, sem programar.
+O SEELE recebe as mensagens dos seus clientes, responde com base nas informações da sua empresa e guarda todas as conversas num banco que é seu. É feito com [n8n](https://n8n.io): você adapta tudo visualmente, sem programar.
 
 - 💬 Responde na hora, 24 horas por dia, em português
 - 🔌 Funciona com a IA que você preferir: Google Gemini, OpenAI ou Claude
@@ -30,8 +30,8 @@ Você precisa de [Docker](https://docs.docker.com/get-docker/) com Docker Compos
 ### 1. Baixe e configure
 
 ```bash
-git clone https://github.com/JMarceloAL/Zapflow-n8n-ia.git
-cd Zapflow-n8n-ia
+git clone https://github.com/JMarceloAL/SEELE-n8n-Ia.git
+cd SEELE-n8n-Ia
 cp .env.example .env
 ```
 
@@ -54,7 +54,7 @@ docker compose up -d
 ### 4. Importe o workflow
 
 1. Abra http://localhost:5678 e crie o seu usuário do n8n.
-2. Crie um workflow vazio e escolha **⋯ → Import JSON**. Selecione `workflows/zapflow.json`.
+2. Crie um workflow vazio e escolha **⋯ → Import JSON**. Selecione `workflows/seele.json`.
 3. **Escolha a sua IA:** ligue o node `Gemini`, `OpenAI` ou `Claude` à entrada **Chat Model** do `Atendente-IA`. Você pode apagar os outros dois.
 4. Crie as suas credenciais e selecione cada uma nos nodes correspondentes:
 
@@ -109,4 +109,4 @@ Para trocar de IA ou de modelo, mude só o node ligado em **Chat Model**. O n8n 
 
 ## Licença
 
-[MIT](LICENSE). O n8n e a Evolution API têm licenças próprias: confira os termos antes de oferecer o ZapFlow como serviço a terceiros.
+[MIT](LICENSE). O n8n e a Evolution API têm licenças próprias: confira os termos antes de oferecer o SEELE como serviço a terceiros.

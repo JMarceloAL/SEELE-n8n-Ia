@@ -1,4 +1,4 @@
--- Esquema do ZapFlow (banco: atendimento). Roda sozinho na criação do banco.
+-- Esquema do SEELE (banco: atendimento). Roda sozinho na criação do banco.
 
 -- Um chat por número de WhatsApp
 CREATE TABLE chats (

@@ -1,4 +1,4 @@
-# ZapFlow: atendimento no WhatsApp com n8n + IA
+# SEELE: atendimento no WhatsApp com n8n + IA
 # Subir: docker compose up -d   (antes, copie .env.example para .env)
 
 name: zapflow
